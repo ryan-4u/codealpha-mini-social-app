@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Get Social</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar-custom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-share-nodes"></i> Get Social
+            </a>
+            
+            <div class="d-flex align-items-center gap-3">
+                <span id="nav-username" class="fw-bold"></span>
+                <a href="index.html" class="btn btn-outline-primary btn-sm">
+                    <i class="fa-solid fa-house"></i> Feed
+                </a>
+                <button onclick="logout()" class="btn btn-outline-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-10 mx-auto">
+                
+                <!-- Profile Card -->
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">U</div>
+                    <h3 id="profile-username" class="mb-1">Username</h3>
+                    <p class="text-muted">@user_handle</p>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="posts-count">0</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="followers-count">0</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="following-count">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                    </div>
+
+                    <button id="follow-btn" onclick="toggleFollow()" class="btn btn-primary px-5">Follow</button>
+                </div>
+
+                <!-- User Posts -->
+                <h4 class="mb-3" style="font-weight:700;">Posts</h4>
+                <div id="user-posts"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const profileId = urlParams.get('id');
+        
+        // Update navbar username
+        const currentUser = getCurrentUser();
+        if (currentUser) {
+            document.getElementById('nav-username').innerText = currentUser.username;
+        }
+        
+        if(profileId) {
+            loadProfile(profileId);
+        } else {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
